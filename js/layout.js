@@ -5,14 +5,14 @@
   const SHORT = {
     'sec-demographics': 'Patient details', 'sec-hpi': 'A. HPI', 'sec-dep-suicide': 'B–C. Mood & suicide', 'sec-mania-anx-ocd': 'D–F. Mania, anxiety, OCD',
     'sec-psych-trauma-adhd': 'G–J. Psychosis, trauma, ADHD', 'sec-substance-violence': 'K–L. Substance & violence', 'sec-past-background': 'M–R. Background',
-    'sec-mse': 'S. MSE', 'sec-formulation-mgmt': 'V–Y. Formulation, risk, plan',
+    'sec-mse': 'S. MSE', 'sec-formulation-mgmt': 'V–Y. Formulation, risk, plan', 'sec-treatment': 'Treatment plan',
   };
   const PsyLayout = { lastJump: null };
   window.PsyLayout = PsyLayout;
   const $ = (id) => document.getElementById(id);
 
   function sections() {
-    return [$('sec-demographics'), ...document.querySelectorAll(`#view-${currentMode} > div.bg-white.rounded-2xl`)].filter(Boolean);
+    return [$('sec-demographics'), ...document.querySelectorAll(`#view-${currentMode} > div.bg-white.rounded-2xl`), $('sec-treatment')].filter(Boolean);
   }
   function headOf(card) { return Array.from(card.children).find(c => c.matches('h2,h3') || c.querySelector('h2,h3')); }
   function labelOf(card) {
@@ -23,7 +23,7 @@
   }
   function tagSections() {
     let n = 0;
-    document.querySelectorAll('[id^="view-"] > div.bg-white.rounded-2xl').forEach(card => {
+    document.querySelectorAll('[id^="view-"] > div.bg-white.rounded-2xl, #sec-treatment').forEach(card => {
       if (!card.id) card.id = 'sec-auto-' + (++n);
       card.dataset.section = labelOf(card);
       const head = headOf(card);

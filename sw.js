@@ -1,6 +1,6 @@
 // Offline cache for the app's own files only. Never sees patient data: drafts live in localStorage,
 // and this worker only answers same-origin GET requests for the files listed below.
-const VERSION = '3.0.1';
+const VERSION = '3.1.0';
 const CACHE = 'psyclerk-v3-' + VERSION;
 const APP_FILES = [
   'index.html',
@@ -12,6 +12,7 @@ const APP_FILES = [
   'vendor/fontawesome/webfonts/fa-brands-400.woff2',
   'vendor/fontawesome/webfonts/fa-v4compatibility.woff2',
   'js/notes.js',
+  'js/treatment-plan.js',
   'js/drafts-store.js',
   'js/form-state.js',
   'js/drafts-ui.js',

@@ -121,6 +121,7 @@
     // Core Engine: Formulate output note based on mode and selected format
     function generateNotes() {
       const NA = '[NOT ASSESSED]', NR = '[NOT RECORDED]';
+      const TP = window.PsyTreatment ? PsyTreatment.noteBlock() : '';
       const name = document.getElementById('pt_name').value.trim() || NR;
       const mrn = document.getElementById('pt_mrn').value.trim() || NR;
       const nric = document.getElementById('pt_nric').value.trim() || NR;
@@ -224,6 +225,8 @@ ${mseDetails ? 'Details: ' + mseDetails : ''}
 - Treatment & Regimen     :
 ${planText}
 
+${TP}
+
 Signed: ${clinician}
 ===============================================================`;
         } else {
@@ -255,6 +258,8 @@ Findings: ${mseChips}. ${mseDetails}
 WORKING IMPRESSION & RECOMMENDATIONS:
 Diagnosis: ${dx}
 Plan: ${planChips}. ${planText}
+
+${TP}
 
 Sincerely,
 ${clinician}`;
@@ -482,6 +487,8 @@ ${rxPlan}
 Psychosocial & Safety Plan:
 ${psychoPlan}
 
+${TP}
+
 Assessing Clinician: ${clinician}
 ===============================================================`;
         } else if (currentFormat === 'report') {
@@ -543,6 +550,8 @@ Thought processes revealed ${mseThought}. Sensorium / cognition: ${mseInsight}. 
 - Biological: ${rxPlan}
 - Psychosocial & Safety: ${psychoPlan}
 
+${TP}
+
 Prepared by:
 ${clinician}`;
         } else {
@@ -576,6 +585,8 @@ MANAGEMENT PLAN:
 1. Care Setting: ${mgmtChips}
 2. Pharmacotherapy: ${rxPlan}
 3. Psychosocial Interventions: ${psychoPlan}
+
+${TP}
 
 We will continue to follow up ${name} in our clinic. Please do not hesitate to contact our department if you require further discussion.
 
@@ -629,6 +640,8 @@ Interval Notes : ${intervalText}
 5. ASSESSMENT & UPDATED PLAN
 Impression : Course consistent with ${progress.toLowerCase()}.
 Management : ${planText}
+
+${TP}
 
 Signed:
 ${clinician}
@@ -848,6 +861,13 @@ ${clinician}
       });
 
       document.getElementById('comp_rx_plan').value = '1. Tab. Escitalopram 10mg PO OM after food.\n2. Short-term hypnotic: Tab. Zolpidem 5mg PO PRN nocte (max 5 nights for severe terminal insomnia).\n3. Baseline laboratory workup: FBC, Renal panel, LFT, TFT, Vitamin D, HbA1c.';
+      if (window.PsyTreatment) {
+        const tp = { tp_rx1_action: 'Start', tp_rx1_drug: 'Escitalopram', tp_rx1_dose: '10 mg', tp_rx1_route: 'PO', tp_rx1_freq: 'OM', tp_rx1_target: 'low mood, anxiety', tp_rx1_note: 'After food; review response at 4-6 weeks',
+          tp_rx2_action: 'Start', tp_rx2_drug: 'Zolpidem', tp_rx2_dose: '5 mg', tp_rx2_route: 'PO', tp_rx2_freq: 'PRN', tp_rx2_target: 'severe terminal insomnia', tp_rx2_note: 'Nocte, max 5 nights',
+          tp_psy1_modality: 'CBT', tp_psy1_goal: 'depressive cognitions, behavioural activation', tp_psy1_freq: 'weekly x 12', tp_psy1_provider: 'Clinical psychologist',
+          tp_psy2_modality: 'Psychoeducation', tp_psy2_goal: 'illness, medication, early warning signs (with husband)', tp_psy2_freq: 'today, reinforce at review', tp_psy2_provider: 'Treating team' };
+        Object.entries(tp).forEach(([id, v]) => { const e = document.getElementById(id); if (e) e.value = v; });
+      }
       document.getElementById('comp_psycho_plan').value = 'Detailed collaborative safety plan enacted with patient and husband. Husband assumes temporary custody of household medications. 24/7 Psychiatric Emergency and Crisis hotline provided. Referral to Clinical Psychology for CBT. Medical certificate for 2 weeks. Clinic review in 2 weeks.';
 
       generateNotes();
