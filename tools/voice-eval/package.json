@@ -1,0 +1,7 @@
+{
+  "name": "psyclerk-voice-eval",
+  "private": true,
+  "type": "module",
+  "description": "Offline accuracy test for BM transcription candidates. Not part of the app.",
+  "dependencies": { "@huggingface/transformers": "4.3.2" }
+}

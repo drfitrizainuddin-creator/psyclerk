@@ -1721,6 +1721,39 @@
     <p class="text-[11px] text-slate-400 mt-1.5">Saved on this device only. Don't save patient details here.</p>
   </div>
 
+  <!-- Voice: record and transcribe on this device (app chrome) -->
+  <div id="voice-panel" data-no-capture style="display:none" class="fixed inset-0 z-[55] bg-slate-900/60 flex items-end lg:items-center justify-center p-3">
+    <div class="bg-white rounded-2xl w-full max-w-md p-4 shadow-2xl border border-slate-200 space-y-3" role="dialog" aria-labelledby="voice-title">
+      <div class="flex items-center justify-between">
+        <h2 id="voice-title" class="font-bold text-sm text-slate-900"><i class="fa-solid fa-microphone"></i> Record into <span id="voice-target-label"></span></h2>
+        <button data-voice-cancel class="w-8 h-8 rounded-lg hover:bg-slate-100" aria-label="Cancel"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="voice-step-setup" class="space-y-3">
+        <fieldset class="space-y-1.5 text-sm">
+          <legend class="text-xs font-semibold text-slate-600 mb-1">Who is speaking?</legend>
+          <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200"><input type="radio" name="voice-who" id="voice-who-self" checked> Me, dictating my own summary</label>
+          <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200"><input type="radio" name="voice-who" id="voice-who-patient"> Patient or family conversation</label>
+        </fieldset>
+        <label id="voice-consent-row" style="display:none" class="flex items-start gap-2 p-2 rounded-lg bg-amber-50 border border-amber-200 text-sm text-amber-900"><input type="checkbox" id="voice-consent" class="mt-1"> Verbal consent for audio recording obtained</label>
+        <label class="block text-xs font-semibold text-slate-600">Speech model
+          <select id="voice-model" class="mt-1 w-full px-2 py-2 text-sm border border-slate-200 rounded-lg bg-white"></select>
+        </label>
+        <p class="text-[11px] text-slate-500">Audio stays on this device and is deleted after transcribing. The model downloads once; nothing you record is sent anywhere.</p>
+        <button id="voice-start" class="w-full py-2.5 rounded-xl bg-rose-600 text-white font-bold text-sm disabled:opacity-40"><i class="fa-solid fa-circle-dot"></i> Start recording</button>
+      </div>
+      <div id="voice-step-recording" style="display:none" class="space-y-3 text-center">
+        <p class="text-3xl font-mono text-slate-900" id="voice-timer">00:00</p>
+        <p class="text-xs text-rose-600 font-semibold"><i class="fa-solid fa-circle"></i> Recording</p>
+        <button id="voice-stop" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm"><i class="fa-solid fa-stop"></i> Stop and transcribe</button>
+      </div>
+      <div id="voice-step-working" style="display:none" class="space-y-2">
+        <p id="voice-status" class="text-sm text-slate-700"></p>
+        <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div id="voice-progress" class="h-2 bg-sky-600" style="width:2%"></div></div>
+        <button data-voice-cancel class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 border border-slate-700">
       <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
@@ -1756,6 +1789,8 @@
   <script src="js/drafts-ui.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/phrases.js"></script>
+  <script src="js/voice-core.js"></script>
+  <script src="js/voice-ui.js"></script>
   <script src="js/sw-register.js"></script>
 </body>
 </html>

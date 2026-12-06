@@ -1,0 +1,1 @@
+@huggingface/transformers 4.3.2, onnxruntime-web 1.31.0-dev.20260914-8d85527a0 (asyncify wasm). Loaded only when voice transcription is used.
